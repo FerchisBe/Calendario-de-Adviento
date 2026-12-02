@@ -1147,8 +1147,9 @@
     const DAY_TWO_WISHES = [
       "Deseo que nunca te falten motivos para sonreír, para ser feliz, para recordarte lo valiosa que eres y lo mucho que te amo.",
       "Te prometo seguir creando contigo bonitos recuerdos, cuidar de nosotras, elegirte cada día en todas las vidas y universos.",
-      "Tu sorpresa es una cita conmigooo. Tú eliges el momento y lo que te gustaría compartir 🤍"
+      "Tu regalo de hoy es:"
     ];
+    const DAY_TWO_GIFT_URL = "https://www.2-luv.com/es/letter/06a5dd035b";
 
     const TEN_THINGS_I_LOVE_ABOUT_HER = [
       "La forma en que iluminas cualquier instante con solo aparecer y hacerme sentir tan cerca de ti.",
@@ -1748,7 +1749,75 @@
 
 
         case 2: {
-          // La sorpresa interactiva de este día está en la cajita de tres deseos.
+          const pickedWish = typeof giftsState.day2_wish === "number" ? giftsState.day2_wish : -1;
+          const wishLabels = ["✨ Deseo 1", "💖 Deseo 2", "💌 Regalo"];
+
+          const renderGiftLink = (idx) => (
+            idx === 2
+              ? `
+                <a href="${DAY_TWO_GIFT_URL}" target="_blank" rel="noopener noreferrer" data-day2-gift style="display:flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;background:rgba(234,211,154,0.14);border:1px solid rgba(234,211,154,0.38);padding:9px 12px;font-size:12px;font-weight:700;color:#fff8ed;text-decoration:none;line-height:1.3;">
+                  <span>💌 Abrir tu carta del Día 2</span>
+                </a>
+              `
+              : ""
+          );
+
+          container.innerHTML = `
+            <div class="gift-card" style="display:flex;flex-direction:column;gap:10px;">
+              <div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.15em;color:#ead39a;">
+                🎄 Regalo del Día 2 • Deseos para ti
+              </div>
+
+              <div class="day-one-treats">
+                ${wishLabels.map((lbl, idx) => `
+                  <button type="button" data-wish="${idx}" class="treat-chip ${pickedWish === idx ? "is-picked" : ""}">
+                    <span>${lbl}</span>
+                  </button>
+                `).join("")}
+              </div>
+
+              <div data-wish-msg style="border-radius:12px;background:rgba(212,175,117,0.1);border:1px solid rgba(212,175,117,0.28);padding:9px 11px;font-size:12px;color:#fff8ed;text-align:center;line-height:1.45;">
+                ${pickedWish >= 0 ? DAY_TWO_WISHES[pickedWish] : "Toca uno de los tres deseos de arriba para descubrir tu mensaje del Día 2. ✨"}
+              </div>
+
+              <div data-wish-gift-slot>
+                ${renderGiftLink(pickedWish)}
+              </div>
+            </div>
+          `;
+
+          const wishMsg = container.querySelector("[data-wish-msg]");
+          const giftSlot = container.querySelector("[data-wish-gift-slot]");
+          const wishBtns = container.querySelectorAll("[data-wish]");
+
+          const bindGiftClick = () => {
+            const day2GiftLink = giftSlot.querySelector("[data-day2-gift]");
+            if (day2GiftLink) {
+              day2GiftLink.addEventListener("click", () => {
+                giftsState.day2_gift_opened = true;
+                saveGiftsState();
+                playTone(783.99, 0.22, "triangle", 0.08);
+              });
+            }
+          };
+
+          bindGiftClick();
+
+          wishBtns.forEach((wBtn) => {
+            wBtn.addEventListener("click", () => {
+              const idx = Number(wBtn.dataset.wish);
+              giftsState.day2_wish = idx;
+              saveGiftsState();
+              wishBtns.forEach((b) => b.classList.remove("is-picked"));
+              wBtn.classList.add("is-picked");
+              wishMsg.textContent = DAY_TWO_WISHES[idx];
+              giftSlot.innerHTML = renderGiftLink(idx);
+              bindGiftClick();
+              playTone(587.33 + idx * 110, 0.22, "triangle", 0.09);
+              const r = wBtn.getBoundingClientRect();
+              spawnBurst(r.left + r.width / 2, r.top + r.height / 2, "confetti", 18);
+            });
+          });
           break;
         }
 
@@ -2854,9 +2923,7 @@
       modalChallenge.textContent = data.challenge;
 
       if (data.day === 2) {
-        dayTwoWishBox.style.display = "block";
-        dayTwoWishMessage.textContent = "Toca una estrella para descubrir tu mensaje. 🤍";
-        setupDayTwoWishes();
+        dayTwoWishBox.style.display = "none";
       } else {
         dayTwoWishBox.style.display = "none";
       }
