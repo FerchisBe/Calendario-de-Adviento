@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>Calendario de Adviento • Una Navidad para Ti</title>
+  <title>Calendario de Adviento • Para Gaby</title>
   <style>
     :root {
       --bg-forest: #101b17;
@@ -965,8 +965,8 @@
         </svg>
       </div>
 
-      <p class="hero-kicker">UNA TEMPORADA PARA CELEBRAR EL AMOR • 1 AL 24 DE DICIEMBRE</p>
-      <h1 class="hero-title font-elegant">Navidad <span>Contigo</span></h1>
+      <p class="hero-kicker">UNA TEMPORADA PARA LLENARTE DE REGALOS • 1 AL 24 DE DICIEMBRE</p>
+      <h1 class="hero-title font-elegant">Por siempre <span>Contigo</span></h1>
       <p class="hero-subtitle">Cada día tiene un pedacito de mi amor y una sorpresa hecha para ti.</p>
     </header>
 
@@ -1141,13 +1141,13 @@
     const DAY_ONE_TREATS = [
       "Que empieces diciembre con mucha paz y una sonrisa que ilumine tu día entero. ✨",
       "Un abrazo bien apretado y cálido para acompañarte aunque estemos a la distancia. 🤍",
-      "Un deseo especial para nosotros: seguir compartiendo risas y momentos bonitos. 🎄"
+      "Un deseo especial para nosotros: seguir compartiendo risas, momentos bonitos y nuestro amor para siempre. 🎄"
     ];
 
     const DAY_TWO_WISHES = [
-      "Deseo que nunca te falten motivos para sonreír y personas que te recuerden lo valiosa que eres.",
-      "Te prometo seguir creando contigo recuerdos bonitos, cuidar nuestros momentos y elegirte cada día.",
-      "Tu sorpresa es una cita virtual: elige el momento y compartiremos algo bonito, aunque estemos lejos. 🤍"
+      "Deseo que nunca te falten motivos para sonreír, para ser feliz, para recordarte lo valiosa que eres y lo mucho que te amo.",
+      "Te prometo seguir creando contigo bonitos recuerdos, cuidar de nosotras, elegirte cada día en todas las vidas y universos.",
+      "Tu sorpresa es una cita conmigooo. Tú eliges el momento y lo que te gustaría compartir 🤍"
     ];
 
     const TEN_THINGS_I_LOVE_ABOUT_HER = [
@@ -1165,7 +1165,7 @@
 
     const ADVENT_DAYS = [
       { day: 1, category: "Inicio de Diciembre • Mi Amor", title: "Para Empezar este Mes", message: "Hoy arranca Diciembre y quiero regalarte un pedacito de mi cariño, un detalle pensado para ti para hacer de este mes un poco más divertido e interactivo.", challenge: "Empiezo este mes pensando en ti, amorcito, deseando llenarte de abrazos y besos." },
-      { day: 2, category: "Tres deseos • Para ti", title: "Un Pequeño Motivo Para Sonreír", message: "Preparé tres estrellas para ti. Cada una guarda un deseo, una promesa y una sorpresa que quiero compartir contigo.", challenge: "Toca las estrellitas; cada una tiene unas palabras hechas con mucho amor." },
+      { day: 2, category: "Tres deseos • Para ti", title: "Un Pequeño Motivo Para Sonreír", message: "Preparé tres estrellas para ti. Una guarda un deseo, una promesa y una sorpresa que quiero compartir contigo. Claro, es solo el comienzo.", challenge: "Toca las estrellitas; cada una tiene unas palabras hechas con mucho amor." },
       { day: 3, category: "Dulce Ternura", title: "Bastón con Sabor a Ti", message: "Cada día de este mes quiero endulzarte la vida como tú me endulzas el alma con tu cariño.", challenge: "Te mando un abrazo bien apretado que te acompañe durante todo el día, mi vida." },
       { day: 4, category: "Paz & Cariño", title: "Nieve Blanca de Nuestro Invierno", message: "Tu amor es como una brisa pura y serena que calma cualquier cansancio que yo tenga.", challenge: "Respira tranquila, amor; aquí estoy siempre para cuidarte y abrazarte." },
       { day: 5, category: "Rumbo Contigo", title: "Un Mensaje para Cuando Me Extrañes", message: "No importa qué tan lejos parezca el camino, mi destino favorito siempre eres tú.", challenge: "Regálate hoy un ratito para consentirte como la reina que eres para mí." },
@@ -1389,7 +1389,7 @@
         ? "Las 24 sorpresas ya están descubiertas. Feliz Navidad, con todo mi amor. 🤍"
         : discovered === 0
           ? "Cada puerta guarda una sorpresa hecha con amor."
-          : "Cada recuerdo descubierto hace más especial esta Navidad.";
+          : "Cada puerta que abras de este calendario, es para sacarte una sonrisa.";
     }
 
     function renderGrid() {
@@ -1680,12 +1680,13 @@
           const count = giftsState.day1_hearts || 0;
           const pickedTreat = typeof giftsState.day1_treat === "number" ? giftsState.day1_treat : -1;
           const treatLabels = ["🎄 Luz", "🎁 Abrazo", "❄️ Deseo"];
+          const songUrl = "https://www.tiktok.com/@094yu.de/video/7707355077412916501?q=si%20me%20esperas&t=1796191736216";
 
           container.innerHTML = `
             <div class="gift-card" style="display:flex;flex-direction:column;gap:10px;">
               <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
                 <div>
-                  <div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.15em;color:#ead39a;">🎄 Regalo del Día 1 • Navidad Contigo</div>
+                  <div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.15em;color:#ead39a;">🎄 Regalo del Día 1 • Amorcito del primer día</div>
                   <div style="font-size:12px;color:#eadfc9;margin-top:2px;">Corazones enviados: <strong data-heart-count style="color:#ffffff;">${count}</strong></div>
                 </div>
                 <button type="button" data-heart-btn class="btn-red" style="flex-shrink:0;">❤️ Enviar Amor</button>
@@ -1702,6 +1703,10 @@
               <div data-treat-msg style="border-radius:12px;background:rgba(212,175,117,0.1);border:1px solid rgba(212,175,117,0.28);padding:9px 11px;font-size:12px;color:#fff8ed;text-align:center;line-height:1.45;">
                 ${pickedTreat >= 0 ? DAY_ONE_TREATS[pickedTreat] : "Toca una de las tres sorpresitas navideñas de arriba para descubrir tu mensaje del Día 1. ✨"}
               </div>
+
+              <a href="${songUrl}" target="_blank" rel="noopener noreferrer" data-song-btn style="display:flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;background:rgba(234,211,154,0.14);border:1px solid rgba(234,211,154,0.38);padding:9px 12px;font-size:12px;font-weight:700;color:#fff8ed;text-decoration:none;line-height:1.3;">
+                <span>🎵 Escuchar canción del Día 1</span>
+              </a>
             </div>
           `;
 
@@ -1731,8 +1736,16 @@
               spawnBurst(r.left + r.width / 2, r.top + r.height / 2, "confetti", 18);
             });
           });
+
+          const songBtn = container.querySelector("[data-song-btn]");
+          songBtn.addEventListener("click", () => {
+            giftsState.day1_song_opened = true;
+            saveGiftsState();
+            playTone(783.99, 0.22, "triangle", 0.08);
+          });
           break;
         }
+
 
         case 2: {
           // La sorpresa interactiva de este día está en la cajita de tres deseos.
