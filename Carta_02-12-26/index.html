@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Una carta para Gaby</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Great+Vibes&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-linen: #efe6d8;
+      --paper: #faf4e8;
+      --ink: #382820;
+      --muted: #7a665b;
+      --purple: #563d7c;
+      --purple-dark: #422d63;
+      --wax: #5e388a;
+      --border: rgba(145, 118, 92, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100dvh;
+      font-family: "Inter", system-ui, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 10%, rgba(138, 108, 179, 0.22), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(127, 145, 118, 0.2), transparent 38%),
+        radial-gradient(circle at 85% 88%, rgba(138, 108, 179, 0.22), transparent 40%),
+        radial-gradient(circle at 15% 88%, rgba(212, 175, 117, 0.22), transparent 38%),
+        linear-gradient(165deg, #f5eee2 0%, #eadfce 55%, #e5d8c3 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .petals {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .petal {
+      position: absolute;
+      top: -24px;
+      border-radius: 100% 0 100% 25%;
+      background: linear-gradient(135deg, rgba(166, 136, 209, 0.55), rgba(114, 86, 156, 0.35));
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translate3d(0, -20px, 0) rotate(0deg);
+        opacity: 0;
+      }
+      12% {
+        opacity: 0.85;
+      }
+      100% {
+        transform: translate3d(var(--sway, 40px), 105dvh, 0) rotate(var(--spin, 320deg));
+        opacity: 0;
+      }
+    }
+
+    .scene {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 720px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .cover {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 18px;
+      padding: 28px 18px;
+      border-radius: 24px;
+      background: rgba(250, 244, 232, 0.72);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      box-shadow: 0 24px 60px rgba(56, 40, 32, 0.14);
+    }
+
+    .kicker {
+      font-size: 11px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .recipient {
+      font-family: "Great Vibes", cursive;
+      font-size: clamp(3.2rem, 9vw, 4.8rem);
+      line-height: 1.05;
+      color: var(--ink);
+      font-weight: 400;
+    }
+
+    .envelope-btn {
+      margin-top: 4px;
+      width: min(360px, 92vw);
+      aspect-ratio: 16 / 10;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: linear-gradient(175deg, #fffdf9 0%, #f4ead8 100%);
+      box-shadow: 0 16px 36px rgba(56, 40, 32, 0.16);
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .envelope-btn:hover {
+      transform: translateY(-3px) scale(1.01);
+      box-shadow: 0 22px 44px rgba(56, 40, 32, 0.22);
+    }
+
+    .envelope-flap {
+      position: absolute;
+      inset: 0;
+      clip-path: polygon(0 0, 50% 54%, 100% 0);
+      background: linear-gradient(180deg, rgba(226, 206, 176, 0.55), rgba(247, 238, 223, 0.85));
+      border-bottom: 1px solid var(--border);
+    }
+
+    .wax-seal {
+      position: relative;
+      z-index: 2;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #7d52ad, var(--wax) 70%, #3f2261);
+      box-shadow: 0 6px 14px rgba(63, 34, 97, 0.35), inset 0 1px 2px rgba(255, 255, 255, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #f7efff;
+      font-size: 20px;
+    }
+
+    .signoff {
+      font-family: "Great Vibes", cursive;
+      font-size: clamp(1.9rem, 5vw, 2.5rem);
+      color: var(--purple);
+      margin-top: 2px;
+    }
+
+    .open-btn {
+      border: none;
+      border-radius: 999px;
+      background: var(--purple);
+      color: #fff9f4;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 11px 26px;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(86, 61, 124, 0.28);
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .open-btn:hover {
+      background: var(--purple-dark);
+      transform: translateY(-1px);
+    }
+
+    .letter-sheet {
+      display: none;
+      width: 100%;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: clamp(24px, 6vw, 48px);
+      box-shadow: 0 24px 64px rgba(56, 40, 32, 0.18);
+      position: relative;
+    }
+
+    .letter-sheet.is-open {
+      display: block;
+      animation: reveal 0.45s ease;
+    }
+
+    .cover.is-hidden {
+      display: none;
+    }
+
+    @keyframes reveal {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .letter-greeting {
+      font-family: "Great Vibes", cursive;
+      font-size: clamp(2.6rem, 7vw, 3.6rem);
+      color: var(--ink);
+      margin-bottom: 18px;
+      line-height: 1.1;
+    }
+
+    .letter-body {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.22rem, 2.6vw, 1.42rem);
+      line-height: 1.65;
+      color: var(--ink);
+    }
+
+    .letter-body p + p {
+      margin-top: 14px;
+    }
+
+    .dropcap::first-letter {
+      float: left;
+      font-size: 3.1em;
+      line-height: 0.85;
+      padding-right: 8px;
+      padding-top: 4px;
+      color: var(--purple);
+      font-weight: 600;
+    }
+
+    .photo-frame {
+      margin: 26px auto 8px;
+      max-width: 340px;
+      background: #ffffff;
+      padding: 10px 10px 22px;
+      border-radius: 6px;
+      box-shadow: 0 10px 24px rgba(56, 40, 32, 0.14);
+      border: 1px solid rgba(145, 118, 92, 0.2);
+      text-align: center;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 3px;
+      display: block;
+    }
+
+    .photo-caption {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .letter-actions {
+      margin-top: 24px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .back-btn {
+      border: 1px solid var(--border);
+      background: rgba(86, 61, 124, 0.08);
+      color: var(--purple);
+      border-radius: 999px;
+      padding: 9px 20px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .back-btn:hover {
+      background: rgba(86, 61, 124, 0.15);
+    }
+  </style>
+</head>
+<body>
+  <div class="petals" id="petals" aria-hidden="true"></div>
+
+  <main class="scene">
+    <section class="cover" id="cover" aria-label="Portada de la carta">
+      <p class="kicker">Una carta para</p>
+      <h1 class="recipient">Gaby</h1>
+
+      <button type="button" class="envelope-btn" id="envelopeBtn" aria-label="Abrir la carta">
+        <span class="envelope-flap" aria-hidden="true"></span>
+        <span class="wax-seal" aria-hidden="true">✿</span>
+      </button>
+
+      <p class="signoff">con amor, Pollito 🐥</p>
+      <button type="button" class="open-btn" id="openBtn">Abrir la carta</button>
+    </section>
+
+    <article class="letter-sheet" id="letterSheet" aria-label="Contenido de la carta">
+      <p class="kicker">Una carta para ti</p>
+      <h2 class="letter-greeting">Gaby,</h2>
+
+      <div class="letter-body">
+        <p class="dropcap">
+          Cada día que pasa, me doy cuenta de lo muy afortunada que soy de tenerte. Eres mi compañera perfecta, mi mejor amiga, mi confidente y el amor de mi vida.
+        </p>
+        <p>
+          Gracias por ser tan amorosa, tu apoyo, por ser comprensiva y paciente. Gracias por hacerme sentir especial y amada cada día.
+        </p>
+        <p>
+          Te amo por tu gran corazón generoso, por tu delicadeza, por tu sensibilidad, por tu sonrisa, por tus ojos, por todo tu ser. Te amo por todo lo que eres y por todo lo que provocas en mí.
+        </p>
+        <p>
+          Estoy agradecida por cada momento que compartimos, por cada risa. Estoy agradecida por la vida que estamos construyendo juntas. Por eso y mucho más, te elijo cada día.
+        </p>
+      </div>
+
+      <!-- Si quieres poner su foto aquí, sube tu imagen al repo (por ejemplo "foto.jpg") y cambia el src -->
+      <figure class="photo-frame">
+        <img src="nosotras.jpeg" alt="Foto de nosotras" onerror="this.parentElement.style.display='none';" />
+        <figcaption class="photo-caption">con amor, Pollito 🐥</figcaption>
+      </figure>
+
+      <div class="letter-actions">
+        <button type="button" class="back-btn" id="backBtn">← Volver al sobre</button>
+      </div>
+    </article>
+  </main>
+
+  <script>
+    const cover = document.getElementById("cover");
+    const letterSheet = document.getElementById("letterSheet");
+    const openBtn = document.getElementById("openBtn");
+    const envelopeBtn = document.getElementById("envelopeBtn");
+    const backBtn = document.getElementById("backBtn");
+    const petalsContainer = document.getElementById("petals");
+
+    function openLetter() {
+      cover.classList.add("is-hidden");
+      letterSheet.classList.add("is-open");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function closeLetter() {
+      letterSheet.classList.remove("is-open");
+      cover.classList.remove("is-hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    openBtn.addEventListener("click", openLetter);
+    envelopeBtn.addEventListener("click", openLetter);
+    backBtn.addEventListener("click", closeLetter);
+
+    for (let i = 0; i < 16; i++) {
+      const petal = document.createElement("span");
+      petal.className = "petal";
+      const size = 10 + (i % 5) * 3;
+      petal.style.left = `${(i * 6.3 + 4) % 96}%`;
+      petal.style.width = `${size}px`;
+      petal.style.height = `${size * 0.75}px`;
+      petal.style.setProperty("--sway", `${(i % 2 === 0 ? 1 : -1) * (25 + (i % 4) * 14)}px`);
+      petal.style.setProperty("--spin", `${(i % 2 === 0 ? 1 : -1) * (240 + (i % 3) * 90)}deg`);
+      petal.style.animationDuration = `${11 + (i % 6) * 2.2}s`;
+      petal.style.animationDelay = `${-(i * 1.3)}s`;
+      petalsContainer.appendChild(petal);
+    }
+  </script>
+</body>
+</html>
