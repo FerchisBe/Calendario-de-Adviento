@@ -1822,13 +1822,272 @@
         }
 
         case 3: {
-          renderScratchCard(container, {
-            id: "day3_snack",
-            header: "Rasca y Gana • Día 3",
-            prizeTag: "🎁 ¡Ganaste una pausa dulce!",
-            prizeText: "Una merienda virtual para compartir por videollamada",
-            prizeSub: "Prepara algo rico y disfrutémoslo al mismo tiempo, aunque estemos lejos."
-          });
+          const firstCodedWords = "♡  ☆  ☾  🌀   /   ♀  ⊙  ➰   /   🌀  ☆  🌀  ⊕   /   ⊙  ↑  ⊕  🌀  ➰";
+          // Segundo mensaje: "I’M CRAVING KISSES AND MORE."
+          const secondCodedWords = "•   /   ♡   /   🌀  ➰  ☆  ♂  •  ♥  ☽   /   ✱  •  ⚡  ⚡  🌀  ⚡   /   ☆  ♥  ☾   /   ♡  ⊙  ➰  🌀";
+
+          const alreadyScratched = Boolean(giftsState.scratch_day3_secret);
+          let solvedFirst = Boolean(giftsState.day3_code_solved);
+          let solvedSecond = Boolean(giftsState.day3_code_second_solved);
+
+          const expectedFirstKey = ["MADE", "FOR", "EACH", "OTHER"].join("").split("").reverse().join("");
+          const expectedSecondKey = ["IM", "CRAVING", "KISSES", "AND", "MORE"].join("").split("").reverse().join("");
+
+          function normalizeGuess(str) {
+            return str.toUpperCase().replace(/[^A-Z]/g, "").split("").reverse().join("");
+          }
+
+          container.innerHTML = `
+            <div class="gift-card" style="display:flex;flex-direction:column;gap:12px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;">
+                <span style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.15em;color:#d4af75;">🪙 Rasca y Gana • Día 3</span>
+                <span data-scratch-hint style="font-size:10px;color:#c2b6a1;">${alreadyScratched ? "¡Clave desbloqueada!" : "Raspa para ver el código secreto"}</span>
+              </div>
+
+              <div style="position:relative;width:100%;height:112px;border-radius:12px;overflow:hidden;border:1px solid rgba(212,175,117,0.45);background:linear-gradient(135deg,#1d2e24,#2b171d);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px;text-align:center;user-select:none;">
+                <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:#ead39a;margin-bottom:3px;">🔐 ¡Reto Secreto Desbloqueado!</div>
+                <div class="font-elegant" style="font-size:14px;font-weight:800;color:#ffffff;line-height:1.2;">Descifra los mensajes paso a paso</div>
+                <div style="font-size:10px;color:#f3a6b0;margin-top:4px;">Un momento para divertirse</div>
+                <canvas data-scratch-canvas style="position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;display:${alreadyScratched ? "none" : "block"};"></canvas>
+              </div>
+
+              <div style="border-radius:12px;background:#fffaf0;padding:8px;border:1px solid rgba(212,175,117,0.55);text-align:center;">
+                <img
+                  src="Secret Code/secret code.jpg"
+                  alt="Tabla de símbolos Secret Code"
+                  style="width:100%;max-height:210px;object-fit:contain;border-radius:8px;display:block;"
+                />
+              </div>
+
+              <!-- Reto 1 -->
+              <div style="border-radius:12px;background:rgba(212,175,117,0.12);border:1px solid rgba(212,175,117,0.45);padding:12px;text-align:center;">
+                <div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.14em;color:#ead39a;margin-bottom:6px;">
+                  💌 Primer Mensaje en Símbolos
+                </div>
+                <div style="font-size:16px;letter-spacing:0.05em;color:#ffffff;font-weight:700;word-break:break-word;line-height:1.6;margin-bottom:10px;">
+                  ${firstCodedWords}
+                </div>
+
+                <input
+                  type="text"
+                  data-secret-input-1
+                  placeholder="Escribe aquí el primer mensaje..."
+                  autocomplete="off"
+                  style="width:100%;border-radius:12px;background:#0c1410;border:1px solid rgba(212,175,117,0.55);padding:9px 12px;font-size:12px;color:#ffffff;margin-bottom:8px;outline:none;"
+                />
+                <button type="button" data-check-secret-1 class="btn-green" style="width:100%;">
+                  Comprobar primer mensaje ✨
+                </button>
+                <div data-secret-feedback-1 style="margin-top:8px;font-size:12px;font-weight:700;min-height:18px;color:${solvedFirst ? "#ead39a" : "#f3a6b0"};">
+                  ${solvedFirst ? "¡Lo lograste, mi amor! Ya se desbloqueó el segundo 🤍" : ""}
+                </div>
+              </div>
+
+              <!-- Reto 2 -->
+              <div data-bonus-challenge ${solvedFirst ? "" : "hidden"} style="border-radius:12px;background:rgba(243,166,176,0.12);border:1px solid rgba(243,166,176,0.5);padding:12px;text-align:center;">
+                <div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.14em;color:#f3a6b0;margin-bottom:6px;">
+                  🎁 Segundo Mensaje Secreto
+                </div>
+                <div style="font-size:16px;letter-spacing:0.05em;color:#ffffff;font-weight:700;word-break:break-word;line-height:1.6;margin-bottom:10px;">
+                  ${secondCodedWords}
+                </div>
+
+                <input
+                  type="text"
+                  data-secret-input-2
+                  placeholder="Escribe aquí el segundo mensaje..."
+                  autocomplete="off"
+                  style="width:100%;border-radius:12px;background:#0c1410;border:1px solid rgba(243,166,176,0.55);padding:9px 12px;font-size:12px;color:#ffffff;margin-bottom:8px;outline:none;"
+                />
+                <button type="button" data-check-secret-2 class="btn-green" style="width:100%;">
+                  Comprobar segundo mensaje ✨
+                </button>
+                <div data-secret-feedback-2 style="margin-top:8px;font-size:12px;font-weight:700;min-height:18px;color:${solvedSecond ? "#ead39a" : "#f3a6b0"};">
+                  ${solvedSecond ? "¡También descifraste el segundo mensaje! Te amo 🤍✨" : ""}
+                </div>
+              </div>
+
+              <!-- Recompensa Final: Foto -->
+              <div data-photo-reward ${solvedSecond ? "" : "hidden"} style="border-radius:12px;background:linear-gradient(135deg, rgba(212,175,117,0.2), rgba(18,34,24,0.7));border:1.5px solid #d4af75;padding:14px;text-align:center;animation: fadeIn 0.6s ease-out;">
+                <div style="font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:0.12em;color:#ead39a;margin-bottom:8px;">
+                  📸 ¡PREMIO DESBLOQUEADO!
+                </div>
+                <div style="overflow:hidden;border-radius:10px;border:2px solid #fffaf0;box-shadow:0 4px 12px rgba(0,0,0,0.3);margin-bottom:10px;background:#0c1410;">
+                  <img
+                    src="Secret Code/suerte.jpg"
+                    alt="Tu foto"
+                    style="width:100%;max-height:320px;object-fit:cover;display:block;"
+                    onerror="this.style.display='none';this.nextElementSibling.style.display='block';"
+                  />
+                  <div style="display:none;padding:30px 10px;color:#c2b6a1;font-size:12px;">
+                    🖼️ [Coloca tu foto como foto_benito.jpg en la carpeta]
+                  </div>
+                </div>
+                <div class="font-elegant" style="font-size:15px;color:#ffffff;font-weight:700;margin-bottom:4px;line-height:1.2;">
+                  "¡Lo lograste, mi amor! 🤍"
+                </div>
+                <p style="font-size:11px;color:#ead39a;line-height:1.4;margin:0 0 4px 0;font-style:italic;">
+                  Descifraste todo... Aquí tienes un cachito de mí para recordarte que te amo con todo el corazón.
+                </p>
+                <span style="font-size:10px;color:#f3a6b0;font-weight:bold;">¡Te extraño y te adoro! 😘✨</span>
+              </div>
+            </div>
+          `;
+
+          const input1 = container.querySelector("[data-secret-input-1]");
+          const check1 = container.querySelector("[data-check-secret-1]");
+          const feedback1 = container.querySelector("[data-secret-feedback-1]");
+          const bonusBox = container.querySelector("[data-bonus-challenge]");
+
+          const input2 = container.querySelector("[data-secret-input-2]");
+          const check2 = container.querySelector("[data-check-secret-2]");
+          const feedback2 = container.querySelector("[data-secret-feedback-2]");
+          const photoBox = container.querySelector("[data-photo-reward]");
+
+          if (check1 && input1 && feedback1 && bonusBox) {
+            check1.addEventListener("click", () => {
+              const guess = normalizeGuess(input1.value);
+              if (!guess) {
+                feedback1.style.color = "#f3a6b0";
+                feedback1.textContent = "Escribe primero tu respuesta, amorcito.";
+                playTone(260, 0.14, "sine", 0.06);
+                return;
+              }
+
+              if (guess === expectedFirstKey) {
+                solvedFirst = true;
+                giftsState.day3_code_solved = true;
+                saveGiftsState();
+                feedback1.style.color = "#ead39a";
+                feedback1.textContent = "¡Exacto, mi amor! Ya se abrió el segundo mensaje 🤍✨";
+                bonusBox.hidden = false;
+                playGiftRevealChime();
+                const rect = check1.getBoundingClientRect();
+                spawnBurst(rect.left + rect.width / 2, rect.top, "confetti", 42);
+              } else {
+                feedback1.style.color = "#f3a6b0";
+                feedback1.textContent = "Casi... revisa los símbolos de la tabla e inténtalo de nuevo.";
+                playTone(210, 0.16, "sawtooth", 0.06);
+              }
+            });
+          }
+
+          if (check2 && input2 && feedback2 && photoBox) {
+            check2.addEventListener("click", () => {
+              if (!solvedFirst) {
+                feedback2.style.color = "#f3a6b0";
+                feedback2.textContent = "Primero descifra el primer mensaje para desbloquear este.";
+                return;
+              }
+
+              const guess = normalizeGuess(input2.value);
+              if (!guess) {
+                feedback2.style.color = "#f3a6b0";
+                feedback2.textContent = "Escribe el segundo mensaje para comprobarlo.";
+                playTone(260, 0.14, "sine", 0.06);
+                return;
+              }
+
+              if (guess === expectedSecondKey) {
+                solvedSecond = true;
+                giftsState.day3_code_second_solved = true;
+                saveGiftsState();
+                feedback2.style.color = "#ead39a";
+                feedback2.textContent = "¡Increíble! Descifraste ambos mensajes, mi vida 🤍✨";
+                photoBox.hidden = false;
+                photoBox.style.display = "block";
+                playGiftRevealChime();
+                const rect = check2.getBoundingClientRect();
+                spawnBurst(rect.left + rect.width / 2, rect.top, "confetti", 60);
+              } else {
+                feedback2.style.color = "#f3a6b0";
+                feedback2.textContent = "Casi... revisa bien los símbolos del segundo mensaje.";
+                playTone(210, 0.16, "sawtooth", 0.06);
+              }
+            });
+          }
+
+          if (!alreadyScratched) {
+            const canvas = container.querySelector("[data-scratch-canvas]");
+            const hint = container.querySelector("[data-scratch-hint]");
+            const ctx = canvas.getContext("2d");
+            let isDrawing = false;
+            let revealed = false;
+
+            function setupFoil() {
+              const rect = canvas.getBoundingClientRect();
+              canvas.width = Math.max(240, Math.floor(rect.width || 280));
+              canvas.height = Math.max(100, Math.floor(rect.height || 112));
+
+              const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+              grad.addColorStop(0, "#b9ae9a");
+              grad.addColorStop(0.5, "#ead39a");
+              grad.addColorStop(1, "#8c7a5b");
+              ctx.fillStyle = grad;
+              ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+              ctx.fillStyle = "#060807";
+              ctx.font = "bold 12px sans-serif";
+              ctx.textAlign = "center";
+              ctx.textBaseline = "middle";
+              ctx.fillText("✨ RASPA AQUÍ PARA DESCUBRIR ✨", canvas.width / 2, canvas.height / 2);
+            }
+
+            const foilRaf = requestAnimationFrame(setupFoil);
+
+            function getCoords(e) {
+              const rect = canvas.getBoundingClientRect();
+              const clientX = e.touches && e.touches.length ? e.touches[0].clientX : e.clientX;
+              const clientY = e.touches && e.touches.length ? e.touches[0].clientY : e.clientY;
+              return {
+                x: ((clientX - rect.left) / rect.width) * canvas.width,
+                y: ((clientY - rect.top) / rect.height) * canvas.height
+              };
+            }
+
+            function checkRevealProgress() {
+              if (revealed) return;
+              const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+              let transparentPixels = 0;
+              const totalSampled = imgData.length / 16;
+              for (let i = 3; i < imgData.length; i += 16) {
+                if (imgData[i] < 128) transparentPixels++;
+              }
+              if (transparentPixels / totalSampled > 0.45) {
+                revealed = true;
+                canvas.style.display = "none";
+                hint.textContent = "¡Clave desbloqueada!";
+                giftsState.scratch_day3_secret = true;
+                saveGiftsState();
+                playGiftRevealChime();
+                const rect = container.getBoundingClientRect();
+                spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, "confetti", 40);
+              }
+            }
+
+            function scratchAt(e) {
+              if (!isDrawing || revealed) return;
+              e.preventDefault();
+              const { x, y } = getCoords(e);
+              ctx.globalCompositeOperation = "destination-out";
+              ctx.beginPath();
+              ctx.arc(x, y, 18, 0, Math.PI * 2);
+              ctx.fill();
+              checkRevealProgress();
+            }
+
+            const onDown = (e) => { isDrawing = true; scratchAt(e); };
+            const onUp = () => { isDrawing = false; };
+
+            canvas.addEventListener("pointerdown", onDown);
+            canvas.addEventListener("pointermove", scratchAt);
+            window.addEventListener("pointerup", onUp);
+
+            activeGiftCleanup = () => {
+              cancelAnimationFrame(foilRaf);
+              window.removeEventListener("pointerup", onUp);
+            };
+          }
           break;
         }
 
