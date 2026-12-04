@@ -1168,7 +1168,7 @@
       { day: 1, category: "Inicio de Diciembre • Mi Amor", title: "Para Empezar este Mes", message: "Hoy arranca Diciembre y quiero regalarte un pedacito de mi cariño, un detalle pensado para ti para hacer de este mes un poco más divertido e interactivo.", challenge: "Empiezo este mes pensando en ti, amorcito, deseando llenarte de abrazos y besos." },
       { day: 2, category: "Tres deseos • Para ti", title: "Un Pequeño Motivo Para Sonreír", message: "Preparé tres estrellas para ti. Una guarda un deseo, una promesa y una sorpresa que quiero compartir contigo. Claro, es solo el comienzo.", challenge: "Toca las estrellitas; cada una tiene unas palabras hechas con mucho amor." },
       { day: 3, category: "Dulce Ternura", title: "Bastón con Sabor a Ti", message: "Cada día de este mes quiero endulzarte la vida como tú me endulzas el alma con tu cariño.", challenge: "Te mando un abrazo bien apretado que te acompañe durante todo el día, mi vida." },
-      { day: 4, category: "Paz & Cariño", title: "Nieve Blanca de Nuestro Invierno", message: "Tu amor es como una brisa pura y serena que calma cualquier cansancio que yo tenga.", challenge: "Respira tranquila, amor; aquí estoy siempre para cuidarte y abrazarte." },
+      { day: 4, category: "Paz & Cariño", title: "Nieve Y Chistes Blancos de Nuestro Invierno", message: "Tu humor es lo que más me encanta de ti, tu espontaneidad es única y lo amo, TE AMO.", challenge: "Tómate tu tiempo para respirar y disfrutar, 5 min de Mickey Wey no están de más, mejor si se trata de sonreír." },
       { day: 5, category: "Rumbo Contigo", title: "Un Mensaje para Cuando Me Extrañes", message: "No importa qué tan lejos parezca el camino, mi destino favorito siempre eres tú.", challenge: "Regálate hoy un ratito para consentirte como la reina que eres para mí." },
       { day: 6, category: "Luz de Mi Vida", title: "Esfera Brillando por Ti", message: "Entre todas las luces de diciembre, nada ilumina mi mundo como tu mirada y tu sonrisa.", challenge: "Sonríe hoy, mi amorcito, que tu felicidad es mi mayor alegría." },
       { day: 7, category: "Magia Tropical", title: "Dulzura Tropical de Amor", message: "Me fascina esa mezcla perfecta entre tu dulzura infinita y la chispa tan tuya que me enamora.", challenge: "Hoy solo quiero recordarte cuánto te quiero y lo importante que eres en mi vida." },
@@ -2092,70 +2092,180 @@
         }
 
         case 4: {
-          const plans = [
-            { label: "Ver una película", color: "#d4af75" },
-            { label: "Llamada larga", color: "#c4374b" },
-            { label: "Juego en línea", color: "#2b593f" },
-            { label: "Merienda virtual", color: "#ead39a" },
-            { label: "Escuchar música", color: "#9e2a3b" },
-            { label: "Cita por videollamada", color: "#19251f" }
+          const jokes = [
+            {
+              setup: "¿Qué le dice una iguana a su hermana gemela?",
+              punchline: "¡Somos iguanitas! 🦎😂"
+            },
+            {
+              setup: "¿Por qué el pollo cruzó la carretera?",
+              punchline: "¡Para llegar al otro lado y ver si ahí sí había señal! 🐔🛣️😂"
+            },
+            {
+              setup: "¿Qué le dice un taco a otro taco?",
+              punchline: "¡No te hagas el duro, que contigo siempre me derrito! 🌮🔥😂"
+            },
+            {
+              setup: "¿Cuál es el colmo de estar a distancia?",
+              punchline: "Que te mande un beso por Wi-Fi y se trabe en el camino 😘📶"
+            },
+            {
+              setup: "¿Qué le dice un semáforo a otro?",
+              punchline: "¡No me mires, que me estoy cambiando! 🚦🙈"
+            },
+            {
+              setup: "¿Qué le dice un árbol de Navidad a otro?",
+              punchline: "¡Qué bolitas tienes! 🎄✨😂"
+            }
           ];
-          const savedResult = giftsState.day4_plan || "";
+
+          const colors = ["#d4af75", "#c4374b", "#2b593f", "#ead39a", "#9e2a3b", "#19251f"];
+          const savedIndex = Number.isInteger(giftsState.day4_joke_index) ? giftsState.day4_joke_index : -1;
+
           let currentDeg = 0;
           let spinning = false;
           let spinTimeout = null;
+          let currentJoke = savedIndex >= 0 && jokes[savedIndex] ? jokes[savedIndex] : null;
+          let punchlineShown = Boolean(currentJoke);
 
-          const gradientStops = plans.map((p, idx) => {
-            const start = (idx * 360) / plans.length;
-            const end = ((idx + 1) * 360) / plans.length;
-            return `${p.color} ${start}deg ${end}deg`;
+          const sliceDeg = 360 / jokes.length;
+          const gradientStops = colors.map((color, idx) => {
+            const start = idx * sliceDeg;
+            const end = (idx + 1) * sliceDeg;
+            return `${color} ${start}deg ${end}deg`;
           }).join(", ");
+
+          const punchlineBtnStyle = `
+            flex:1;
+            min-width:130px;
+            padding:10px 14px;
+            border-radius:12px;
+            border:1px solid rgba(243,166,176,0.65);
+            background:linear-gradient(135deg, rgba(212,175,117,0.25), rgba(196,55,75,0.35));
+            color:#fffaf0;
+            font-size:12px;
+            font-weight:800;
+            letter-spacing:0.04em;
+            cursor:pointer;
+            box-shadow:0 4px 14px rgba(0,0,0,0.25);
+            transition:transform 0.15s ease, filter 0.15s ease;
+          `.replace(/\s+/g, " ").trim();
 
           container.innerHTML = `
             <div class="gift-card" style="text-align:center;">
-              <div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.15em;color:#d4af75;margin-bottom:8px;">🎡 Ruleta de Momentos a Distancia</div>
-              <div style="position:relative;width:136px;height:136px;margin:0 auto 10px;">
+              <div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.15em;color:#d4af75;margin-bottom:8px;">
+                😂 Ruleta de Chistes • Día 04
+              </div>
+
+              <div style="position:relative;width:132px;height:132px;margin:0 auto 12px;">
                 <div style="position:absolute;top:-7px;left:50%;transform:translateX(-50%);z-index:10;width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-top:13px solid #ffffff;"></div>
-                <div data-wheel style="width:100%;height:100%;border-radius:9999px;border:4px solid #e2e8f0;box-shadow:0 0 20px rgba(212, 175, 117, 0.35);transition:transform 2.6s cubic-bezier(0.22,1,0.36,1);display:flex;align-items:center;justify-content:center;background:conic-gradient(${gradientStops});">
-                  <div style="width:36px;height:36px;border-radius:9999px;background:#060807;border:2px solid #d4af75;display:flex;align-items:center;justify-content:center;font-size:13px;color:#d4af75;">🤍</div>
+                <div data-wheel style="width:100%;height:100%;border-radius:9999px;border:4px solid #e2e8f0;box-shadow:0 0 20px rgba(212, 175, 117, 0.35);transition:transform 2.5s cubic-bezier(0.22,1,0.36,1);display:flex;align-items:center;justify-content:center;background:conic-gradient(${gradientStops});">
+                  <div style="width:36px;height:36px;border-radius:9999px;background:#060807;border:2px solid #d4af75;display:flex;align-items:center;justify-content:center;font-size:14px;">😄</div>
                 </div>
               </div>
-              <div data-wheel-result style="font-size:12px;font-weight:700;color:#ffffff;min-height:18px;margin-bottom:8px;">
-                ${savedResult ? `✨ Plan elegido: <span style="color:#d4af75;">${savedResult}</span>` : "Gira la ruleta y elige nuestro próximo momento virtual"}
+
+              <div data-joke-box style="border-radius:12px;background:rgba(255,255,255,0.04);border:1px solid rgba(212,175,117,0.35);padding:11px;margin-bottom:10px;min-height:68px;display:flex;flex-direction:column;justify-content:center;gap:6px;">
+                ${
+                  currentJoke
+                    ? `
+                      <div style="font-size:12px;font-weight:700;color:#ffffff;line-height:1.4;">${currentJoke.setup}</div>
+                      <div data-punchline style="font-size:12px;font-weight:800;color:#f3a6b0;line-height:1.4;">${currentJoke.punchline}</div>
+                    `
+                    : `<div style="font-size:12px;font-weight:700;color:#e2e8f0;">Gira la ruleta para sacar un chiste y reírnos un rato</div>`
+                }
               </div>
-              <button type="button" data-spin-btn class="btn-green" style="width:100%;">Girar Ruleta 🎯</button>
+
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                <button type="button" data-spin-btn class="btn-green" style="flex:1;min-width:140px;">
+                  Girar Ruleta 🎯
+                </button>
+                <button
+                  type="button"
+                  data-punchline-btn
+                  style="${punchlineBtnStyle}display:${currentJoke && !punchlineShown ? "inline-block" : "none"};"
+                >
+                  Ver remate 👀
+                </button>
+              </div>
             </div>
           `;
 
           const wheel = container.querySelector("[data-wheel]");
-          const resultEl = container.querySelector("[data-wheel-result]");
+          const jokeBox = container.querySelector("[data-joke-box]");
           const spinBtn = container.querySelector("[data-spin-btn]");
+          const punchlineBtn = container.querySelector("[data-punchline-btn]");
+
+          function renderJokeSetup(joke) {
+            punchlineShown = false;
+            jokeBox.innerHTML = `
+              <div style="font-size:12px;font-weight:700;color:#ffffff;line-height:1.4;">${joke.setup}</div>
+              <div data-punchline style="display:none;font-size:12px;font-weight:800;color:#f3a6b0;line-height:1.4;">${joke.punchline}</div>
+            `;
+            if (punchlineBtn) {
+              punchlineBtn.style.display = "inline-block";
+            }
+          }
+
+          if (punchlineBtn) {
+            punchlineBtn.addEventListener("pointerdown", () => {
+              punchlineBtn.style.transform = "scale(0.97)";
+            });
+            punchlineBtn.addEventListener("pointerup", () => {
+              punchlineBtn.style.transform = "scale(1)";
+            });
+            punchlineBtn.addEventListener("pointerleave", () => {
+              punchlineBtn.style.transform = "scale(1)";
+            });
+
+            punchlineBtn.addEventListener("click", () => {
+              if (!currentJoke || punchlineShown) return;
+              const punchlineEl = jokeBox.querySelector("[data-punchline]");
+              if (punchlineEl) {
+                punchlineEl.style.display = "block";
+              }
+              punchlineShown = true;
+              punchlineBtn.style.display = "none";
+              playGiftRevealChime();
+              const r = jokeBox.getBoundingClientRect();
+              spawnBurst(r.left + r.width / 2, r.top + r.height / 2, "confetti", 24);
+            });
+          }
 
           spinBtn.addEventListener("click", () => {
             if (spinning) return;
             spinning = true;
             spinBtn.disabled = true;
+            if (punchlineBtn) punchlineBtn.style.display = "none";
+
             playTone(440, 0.15, "triangle", 0.08);
-            const sliceDeg = 360 / plans.length;
-            const chosenIndex = Math.floor(Math.random() * plans.length);
+
+            let chosenIndex = Math.floor(Math.random() * jokes.length);
+            if (jokes.length > 1 && chosenIndex === savedIndex) {
+              chosenIndex = (chosenIndex + 1) % jokes.length;
+            }
+
             const targetAngle = 360 - (chosenIndex * sliceDeg + sliceDeg / 2);
             currentDeg += 1440 + ((targetAngle - (currentDeg % 360) + 360) % 360);
             wheel.style.transform = `rotate(${currentDeg}deg)`;
 
+            jokeBox.innerHTML = `<div style="font-size:12px;font-weight:700;color:#ead39a;">Girando la ruleta de chistes... 🎡</div>`;
+
             spinTimeout = setTimeout(() => {
               spinning = false;
               spinBtn.disabled = false;
-              const chosenPlan = plans[chosenIndex].label;
-              giftsState.day4_plan = chosenPlan;
+              currentJoke = jokes[chosenIndex];
+              giftsState.day4_joke_index = chosenIndex;
               saveGiftsState();
-              resultEl.innerHTML = `✨ Plan elegido: <span style="color:#d4af75;">${chosenPlan}</span>`;
-              playGiftRevealChime();
-              const r = wheel.getBoundingClientRect();
-              spawnBurst(r.left + r.width / 2, r.top + r.height / 2, "confetti", 34);
-            }, 2650);
+
+              renderJokeSetup(currentJoke);
+              playTone(587.33, 0.14, "sine", 0.07);
+            }, 2550);
           });
 
-          activeGiftCleanup = () => clearTimeout(spinTimeout);
+          activeGiftCleanup = () => {
+            clearTimeout(spinTimeout);
+            spinTimeout = null;
+          };
           break;
         }
 
